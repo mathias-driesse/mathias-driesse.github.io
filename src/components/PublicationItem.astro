@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import katex from "katex";
 
 interface Props {
   pub: CollectionEntry<"publications">;
@@ -11,13 +12,29 @@ const { title, authors, venue, year, arxiv, doi, url, pdf } = pub.data;
 function formatAuthors(list: string[]) {
   return list.map((a) => a.trim());
 }
+// Render $...$ (inline) and $$...$$ (display-style, kept inline) math in titles with KaTeX.
+function escapeHtml(str: string) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function renderTitle(str: string) {
+  return str
+    .split(/(\$\$[^$]+\$\$|\$[^$]+\$)/)
+    .map((part) => {
+      const m = part.match(/^\$\$([^$]+)\$\$$|^\$([^$]+)\$$/);
+      if (!m) return escapeHtml(part);
+      return katex.renderToString(m[1] ?? m[2], { throwOnError: false, displayMode: false });
+    })
+    .join("");
+}
+const titleHtml = renderTitle(title);
+
 const authorList = formatAuthors(authors);
 const meIndex = authorList.findIndex((a) => /Driesse/.test(a));
 ---
 
 <li class="pub-item">
   <h3 class="pub-title">
-    {url ? <a href={url}>{title}</a> : title}
+    {url ? <a href={url} set:html={titleHtml} /> : <Fragment set:html={titleHtml} />}
   </h3>
   <p class="pub-authors">
     {authorList.map((a, i) => (

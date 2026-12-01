@@ -1,5 +1,5 @@
 ---
-title: "A Kerr-black-hole worldline action to $$\mathcal{O}(G^5)$$"
+title: 'A Kerr-black-hole worldline action to $\mathcal{O}(G^5)$'
 authors:
     - "Yilber Fabian Bautista"
     - "Mathias Driesse"

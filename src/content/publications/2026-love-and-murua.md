@@ -1,14 +1,14 @@
 ---
-title: "Gravitational wave scattering at O(G^4): Murua construction and elliptics"
+title: 'Gravitational wave scattering at $\mathcal{O}(G^4)$: Murua construction and elliptics'
 authors:
-    - "Yilber Fabian Bautista"
-    - "Mathias Driesse"
-    - "Kays Haddad"
-    - "Gustav Uhre Jakobsen"
+    - 'Yilber Fabian Bautista'
+    - 'Mathias Driesse'
+    - 'Kays Haddad'
+    - 'Gustav Uhre Jakobsen'
 year: 2026
 month: 6
-arxiv: "2606.27544"
-url: "https://arxiv.org/pdf/2606.27544"
+arxiv: '2606.27544'
+url: 'https://arxiv.org/pdf/2606.27544'
 selected: true
 type: preprint
 ---
